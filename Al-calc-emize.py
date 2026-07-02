@@ -6,18 +6,19 @@ a = float(input("Enter Aqua Regia amount (or 0): "))
 
 bonus = 0.0
 
-if r > 0 and g > 0:
-    upgraded_amount = min(r, g)
-    bonus = upgraded_amount * (G_val - R_val)
+if r > 0 and g > 0 and a > 0:
+    upgraded_r = min(r, a)
+    upgraded_g = min(g, a)
+    bonus = (upgraded_r * (A_val - R_val)) + (upgraded_g * (A_val - G_val))
+
+elif r > 0 and g > 0:
+    bonus = min(r, g) * (G_val - R_val)
 
 elif g > 0 and a > 0:
-    upgraded_amount = min(g, a)
-    bonus = upgraded_amount * (A_val - G_val)
+    bonus = min(g, a) *(A_val - G_val)
 
 elif r > 0 and a > 0:
-    upgraded_amount = min(r, a)
-    bonus = upgraded_amount * (A_val - R_val)
+    bonus = min(r, a) * (A_val - R_val)
 
 
-print(f"\n optimum strategy: mix 'em together")
 print(f" max bonus: {bonus} potion mix")
